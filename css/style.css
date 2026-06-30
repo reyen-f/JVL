@@ -1,0 +1,330 @@
+/* ============================================
+   style.css - Thème jeu vidéo (sombre + néon)
+   ============================================ */
+
+/* ===== Couleurs du site (modifiables ici) ===== */
+:root {
+    --fond:        #0f1320;   /* fond général */
+    --fond-clair:  #1b2236;   /* cartes et blocs */
+    --texte:       #e6e9f0;   /* texte principal */
+    --texte-doux:  #9aa3b8;   /* texte secondaire */
+    --neon:        #7c5cff;   /* violet (accent principal) */
+    --neon-2:      #00e0c6;   /* turquoise (accent secondaire) */
+    --danger:      #ff5470;   /* erreurs et suppression */
+    --succes:      #3ddc84;   /* validation */
+}
+
+/* ===== Réglages de base ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--fond);
+    color: var(--texte);
+    line-height: 1.5;
+}
+
+a {
+    color: var(--neon-2);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+h1 {
+    margin-bottom: 20px;
+}
+
+h2 {
+    margin-bottom: 16px;
+}
+
+/* ===== En-tête et navigation ===== */
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 28px;
+    background: var(--fond-clair);
+    border-bottom: 2px solid var(--neon);
+}
+
+.logo {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: var(--texte);
+}
+
+.nav a {
+    color: var(--texte);
+    margin-left: 18px;
+}
+
+.nav a:hover {
+    color: var(--neon-2);
+    text-decoration: none;
+}
+
+/* ===== Zone principale ===== */
+.container {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+/* ===== Pied de page ===== */
+.site-footer {
+    text-align: center;
+    padding: 20px;
+    margin-top: 50px;
+    color: var(--texte-doux);
+    border-top: 1px solid #2a3350;
+}
+
+/* ===== Grille de cartes (liste des annonces) ===== */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: var(--fond-clair);
+    border: 1px solid #2a3350;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.card:hover {
+    border-color: var(--neon);
+}
+
+.card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+}
+
+.card-body {
+    padding: 14px;
+}
+
+.card-title {
+    font-size: 1.05rem;
+    margin-bottom: 6px;
+}
+
+.card-prix {
+    color: var(--neon-2);
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+/* ===== Formulaires ===== */
+.form {
+    background: var(--fond-clair);
+    border: 1px solid #2a3350;
+    border-radius: 12px;
+    padding: 28px;
+    max-width: 480px;
+    margin: 0 auto;
+}
+
+.form label {
+    display: block;
+    margin: 14px 0 6px;
+    color: var(--texte-doux);
+    font-size: 0.9rem;
+}
+
+.form input,
+.form textarea,
+.form select {
+    width: 100%;
+    padding: 11px;
+    background: var(--fond);
+    border: 1px solid #2a3350;
+    border-radius: 8px;
+    color: var(--texte);
+    font-size: 1rem;
+}
+
+.form input:focus,
+.form textarea:focus,
+.form select:focus {
+    outline: none;
+    border-color: var(--neon);
+}
+
+.form textarea {
+    min-height: 120px;
+}
+
+/* ===== Boutons ===== */
+.btn {
+    display: inline-block;
+    padding: 11px 20px;
+    margin-top: 18px;
+    background: var(--neon);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.btn:hover {
+    opacity: 0.85;
+    text-decoration: none;
+}
+
+.btn-danger {
+    background: var(--danger);
+}
+
+.btn-secondaire {
+    background: #2a3350;
+}
+
+/* ===== Messages d'erreur et de succès ===== */
+.alerte {
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+}
+
+.alerte-erreur {
+    background: #2a1722;
+    color: var(--danger);
+    border: 1px solid var(--danger);
+}
+
+.alerte-succes {
+    background: #15241c;
+    color: var(--succes);
+    border: 1px solid var(--succes);
+}
+
+/* ===== Petits utilitaires ===== */
+.texte-doux {
+    color: var(--texte-doux);
+}
+
+.section {
+    margin-bottom: 40px;
+}
+
+.lien-bas {
+    margin-top: 16px;
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.actions .btn {
+    margin-top: 0;
+}
+
+.detail-photo {
+    width: 100%;
+    max-height: 420px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.detail {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.filtre {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.filtre select,
+.filtre input {
+    padding: 10px;
+    background: var(--fond-clair);
+    border: 1px solid #2a3350;
+    border-radius: 8px;
+    color: var(--texte);
+}
+
+.filtre .btn {
+    margin-top: 0;
+}
+
+/* ===== Messagerie ===== */
+.conversation {
+    background: var(--fond-clair);
+    border: 1px solid #2a3350;
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 20px;
+}
+
+.conversation-titre {
+    margin-bottom: 4px;
+}
+
+.message {
+    padding: 10px 14px;
+    border-radius: 10px;
+    margin: 8px 0;
+    max-width: 75%;
+}
+
+.message-recu {
+    background: #2a3350;
+}
+
+.message-envoye {
+    background: var(--neon);
+    color: #fff;
+    margin-left: auto;
+}
+
+.message-date {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--texte-doux);
+    margin-top: 4px;
+}
+
+.repondre {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.repondre input {
+    flex: 1;
+    padding: 10px;
+    background: var(--fond);
+    border: 1px solid #2a3350;
+    border-radius: 8px;
+    color: var(--texte);
+}
+
+.repondre .btn {
+    margin-top: 0;
+}
+
+.barre-recherche {
+    flex-basis: 100%;   /* prend toute la ligne, les filtres passent en dessous */
+    padding: 12px;
+    font-size: 1rem;
+}
